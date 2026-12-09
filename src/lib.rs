@@ -1,5 +1,9 @@
 //! SigmaOS-hostapd — backend-dispatch library.
+//!
+//! Plus a hostapd model: hostapd.conf parser with PHY/channel,
+//! WPA/WPA2/WPA3 detection, RSN suites, PMF, validation.
 #![forbid(unsafe_code)]
+pub mod hostapd;
 use std::ffi::OsString;
 use std::path::PathBuf;
 use std::process::{Command, ExitStatus};
