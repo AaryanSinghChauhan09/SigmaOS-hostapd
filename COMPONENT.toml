@@ -1,16 +1,26 @@
 [component]
-name = "SigmaOS-hostapd"
+name = "sigmaos-hostapd"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Hostapd"
+version = "0.2.0"
+description = "SigmaOS wireless AP management component"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["component", "cli-binary"]
 depends_on = []
+
+[capabilities]
+cli_subcommands = ["validate", "show", "start", "stop"]
+env_vars = ["SIGMAOS_LOG", "SIGMAOS_HOSTAPD_BIN"]
+no_credential_logging = true
+
+[cross_references]
+SigmaOS-ISO = "https://github.com/AaryanSinghChauhan09/SigmaOS-ISO"
+SigmaOS-config-system = "https://github.com/AaryanSinghChauhan09/SigmaOS-config-system"
 
 [maturity]
 status = "Implemented"
-test_evidence = "Compiles and passes AAA unit tests"
+test_evidence = "7 unit tests, 5 integration tests, 3 property tests (256 iterations each)"
 next_milestone = "Hardware and runtime integration"

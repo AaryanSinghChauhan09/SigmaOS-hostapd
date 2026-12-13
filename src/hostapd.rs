@@ -253,6 +253,42 @@ pub fn validate(c: &HostapdConf) -> Vec<HostapdIssue> {
     issues
 }
 
+/// Serialisable summary of a parsed config for `show` output.
+#[derive(Debug, serde::Serialize)]
+pub struct ShowOutput {
+    pub ssid: Option<String>,
+    pub channel: Option<u32>,
+    pub security_mode: String,
+    pub issues: Vec<String>,
+}
+
+impl ShowOutput {
+    pub fn from_conf(c: &HostapdConf) -> Self {
+        let security_mode = if c.is_wpa3_personal() {
+            if c.is_wpa2() {
+                "WPA2/WPA3-Personal".to_string()
+            } else {
+                "WPA3-Personal".to_string()
+            }
+        } else if c.is_wpa2() {
+            "WPA2-Personal".to_string()
+        } else if c.is_open() {
+            "Open".to_string()
+        } else {
+            "Unknown".to_string()
+        };
+
+        let issues = validate(c).into_iter().map(|i| format!("{i:?}")).collect();
+
+        ShowOutput {
+            ssid: c.ssid().map(str::to_string),
+            channel: c.channel(),
+            security_mode,
+            issues,
+        }
+    }
+}
+
 /// Effective cipher for a client assoc (CCMP > GCMP > TKIP).
 pub fn best_pairwise(c: &HostapdConf) -> Option<String> {
     let suites = c.wpa_pairwise();
@@ -349,5 +385,13 @@ max_num_sta=64
         let issues = validate(&c);
         assert!(issues.contains(&HostapdIssue::MissingInterface));
         assert!(issues.contains(&HostapdIssue::MissingHwMode));
+    }
+
+    #[test]
+    fn show_output_from_conf() {
+        let c = parse(CONF);
+        let out = ShowOutput::from_conf(&c);
+        assert_eq!(out.ssid.as_deref(), Some("SigmaOS-5G"));
+        assert!(out.issues.is_empty(), "unexpected issues: {:?}", out.issues);
     }
 }
