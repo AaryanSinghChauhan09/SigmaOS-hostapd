@@ -38,7 +38,7 @@ Unknown subcommands print usage to stderr and exit 2.
 
 | Variable | Default | Description |
 |---|---|---|
-| `SIGMAOS_LOG` | _(off)_ | Log level: `trace`, `debug`, `info`, `warn`, or `error`. Structured logs go to stderr via `tracing`. |
+| `SIGMAOS_LOG` | `warn` | Log level: `trace`, `debug`, `info`, `warn`, or `error`. Structured logs go to stderr via `tracing`. |
 | `SIGMAOS_HOSTAPD_BIN` | _(PATH lookup)_ | Absolute path to the AP backend binary. When set, the standard PATH / sbin search is skipped. |
 
 ## Security

@@ -256,34 +256,46 @@ pub fn validate(c: &HostapdConf) -> Vec<HostapdIssue> {
 /// Serialisable summary of a parsed config for `show` output.
 #[derive(Debug, serde::Serialize)]
 pub struct ShowOutput {
+    pub interface: Option<String>,
     pub ssid: Option<String>,
+    pub hw_mode: Option<String>,
     pub channel: Option<u32>,
+    pub is_dfs: bool,
+    pub wpa_version: Option<u32>,
+    /// One of `open`, `wpa2`, `wpa3`, `wpa2+wpa3`.
     pub security_mode: String,
+    /// Protected Management Frames (`ieee80211w`): 0/1/2.
+    pub pmf: Option<u32>,
+    pub country_code: Option<String>,
+    pub max_num_sta: Option<u32>,
     pub issues: Vec<String>,
 }
 
 impl ShowOutput {
     pub fn from_conf(c: &HostapdConf) -> Self {
-        let security_mode = if c.is_wpa3_personal() {
-            if c.is_wpa2() {
-                "WPA2/WPA3-Personal".to_string()
-            } else {
-                "WPA3-Personal".to_string()
-            }
+        let security_mode = if c.is_wpa3_personal() && c.is_wpa2() {
+            "wpa2+wpa3"
+        } else if c.is_wpa3_personal() {
+            "wpa3"
         } else if c.is_wpa2() {
-            "WPA2-Personal".to_string()
-        } else if c.is_open() {
-            "Open".to_string()
+            "wpa2"
         } else {
-            "Unknown".to_string()
+            "open"
         };
 
         let issues = validate(c).into_iter().map(|i| format!("{i:?}")).collect();
 
         ShowOutput {
+            interface: c.interface().map(str::to_string),
             ssid: c.ssid().map(str::to_string),
+            hw_mode: c.hw_mode(),
             channel: c.channel(),
-            security_mode,
+            is_dfs: c.is_dfs_channel(),
+            wpa_version: c.wpa(),
+            security_mode: security_mode.to_string(),
+            pmf: c.pmf(),
+            country_code: c.country_code(),
+            max_num_sta: c.max_num_sta(),
             issues,
         }
     }
@@ -393,5 +405,26 @@ max_num_sta=64
         let out = ShowOutput::from_conf(&c);
         assert_eq!(out.ssid.as_deref(), Some("SigmaOS-5G"));
         assert!(out.issues.is_empty(), "unexpected issues: {:?}", out.issues);
+    }
+
+    #[test]
+    fn show_output_carries_all_summary_fields() {
+        // Arrange & Act
+        let out = ShowOutput::from_conf(&parse(CONF));
+        // Assert
+        assert_eq!(out.interface.as_deref(), Some("wlan0"));
+        assert_eq!(out.hw_mode.as_deref(), Some("a"));
+        assert_eq!(out.channel, Some(36));
+        assert!(!out.is_dfs);
+        assert_eq!(out.wpa_version, Some(2));
+        assert_eq!(out.security_mode, "wpa2+wpa3");
+        assert_eq!(out.pmf, Some(2));
+        assert_eq!(out.country_code.as_deref(), Some("US"));
+        assert_eq!(out.max_num_sta, Some(64));
+        // Open network maps to the neutral vocabulary.
+        let open =
+            ShowOutput::from_conf(&parse("interface=wlan0\nssid=Free\nhw_mode=g\nchannel=1\n"));
+        assert_eq!(open.security_mode, "open");
+        assert_eq!(open.wpa_version, None);
     }
 }
