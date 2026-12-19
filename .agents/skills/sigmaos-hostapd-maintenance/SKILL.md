@@ -1,6 +1,6 @@
 ---
 name: sigmaos-hostapd-maintenance
-description: Maintain SigmaOS-hostapd (system): SigmaOS wireless AP management component
+description: "Maintain SigmaOS-hostapd (system): SigmaOS wireless AP management component"
 ---
 
 # SigmaOS-hostapd Maintenance & Parity Skill
