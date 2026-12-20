@@ -7,11 +7,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-hostapd
-- **Description:** Hostapd
-- **Implementation:** Rust crate — 3 source file(s), ~465 LOC
+- **Description:** SigmaOS wireless AP management component
+- **Implementation:** Rust crate — 3 source file(s), ~708 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** hostapd: hostapd.conf model (2026-12-09)
+- **Last commit:** docs: fix AGENTS.md title component name (2026-12-20)
 - **Working tree:** clean
 
 ## Connection status
@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** component
+- **Provides:** component, cli-binary
 - **Depends on:** —
 
 ## AI agent rules for future development
@@ -43,3 +43,7 @@ Fleet-wide rules (apply to every change in this repo):
 - Never commit secrets/keys/tokens — env vars or a secret manager only.
 - Component docs live in the GitHub Wiki; this file is generated status,
   not prose documentation.
+- SigmaOS ships Arch-derived and Debian-derived (trixie) tracks. For
+  Debian-edition work follow the readiness gates in `STATUS.md`
+  (§4.1/§4.1a): d-i preseed parity, `--dry-run`-first destructive ops,
+  lintian/piuparts gates, signed `InRelease`, snapshot pinning.
