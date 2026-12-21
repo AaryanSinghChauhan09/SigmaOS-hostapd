@@ -4,7 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 version = "0.2.0"
-description = "SigmaOS wireless AP management component"
+description = "hostapd multicall CLI - backend dispatch over system tools"
 upstream = []
 
 [contract]

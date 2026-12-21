@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-hostapd
-- **Description:** SigmaOS wireless AP management component
+- **Description:** hostapd multicall CLI - backend dispatch over system tools
 - **Implementation:** Rust — 6 source file(s), ~978 LOC + 2 shell script(s), ~81 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** docs(status): add generated What's-next block (maturity + milestone) (2026-12-21)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** docs: sync skills/ mirror + STATUS.md status fields from registry (2026-12-21)
+- **Working tree:** 2 uncommitted change(s)
 
 ## Connection status
 
