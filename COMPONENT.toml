@@ -8,7 +8,7 @@ description = "hostapd multicall CLI - backend dispatch over system tools"
 upstream = []
 
 [contract]
-provides = ["component", "cli-binary"]
+provides = ["sigmaos-hostapd", "cli-binary"]
 depends_on = []
 
 [capabilities]
