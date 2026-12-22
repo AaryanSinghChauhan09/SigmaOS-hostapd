@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 6 source file(s), ~978 LOC + 2 shell script(s), ~81 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** docs: sync skills/ mirror + STATUS.md status fields from registry (2026-12-21)
-- **Working tree:** 2 uncommitted change(s)
+- **Last commit:** ci: add least-privilege permissions (contents: read) (2026-12-22)
+- **Working tree:** clean
 
 ## Connection status
 
