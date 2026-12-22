@@ -4,7 +4,7 @@ SigmaOS wireless AP management component
 
 ## Component contract
 
-- **Provides:** component, cli-binary
+- **Provides:** `sigmaos-hostapd`, `cli-binary`
 - **Maturity:** Implemented
 - **Language:** rust
 
