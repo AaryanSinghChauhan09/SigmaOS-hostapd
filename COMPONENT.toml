@@ -5,6 +5,7 @@ stability = "beta"
 language = "rust"
 version = "0.2.0"
 description = "hostapd multicall CLI - backend dispatch over system tools"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
