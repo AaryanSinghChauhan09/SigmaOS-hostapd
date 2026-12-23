@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-hostapd` code, tests, manifests, or d
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 2 |
-| **Provides** | "component", "cli-binary" |
+| **Provides** | "sigmaos-hostapd", "cli-binary" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
