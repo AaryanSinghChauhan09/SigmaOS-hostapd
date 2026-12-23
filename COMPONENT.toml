@@ -1,5 +1,5 @@
 [component]
-name = "sigmaos-hostapd"
+name = "SigmaOS-hostapd"
 tier = 2
 stability = "beta"
 language = "rust"
