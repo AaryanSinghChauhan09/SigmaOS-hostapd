@@ -48,6 +48,12 @@ are present in the parsed config struct but are explicitly excluded from all
 `tracing` calls at every log level. This is a hard requirement enforced by code
 review; do not add log statements that reference these fields.
 
+## What's next
+
+- Declared next milestone: Hardware and runtime integration
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 - [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO)
