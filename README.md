@@ -57,4 +57,4 @@ review; do not add log statements that reference these fields.
 ## See Also
 
 - [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO)
-- [SigmaOS-config-system](https://github.com/AaryanSinghChauhan09/SigmaOS-config-system) — SigmaOS declarative configuration system
+- [SigmaOS-config-system](https://github.com/AaryanSinghChauhan09/SigmaOS-config-system) — Declarative configuration system
