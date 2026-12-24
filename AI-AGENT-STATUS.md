@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 6 source file(s), ~978 LOC + 2 shell script(s), ~82 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** chore(manifest): align component.name with repository name (2026-12-23)
+- **Last commit:** docs: sync component descriptions and repository metadata (2026-12-24)
 - **Working tree:** clean
 
 ## Connection status
